@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product Management Systeem{% endblock %}
+
+{% block body %}
+<div style="margin: 2em; font-family: sans-serif;">
+    <h1>Product Management Systeem</h1>
+
+    <p><a href="{{ path('product_create') }}">Nieuw Product</a></p>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Productnaam:</th>
+                <th>Prijs:</th>
+                <th>Voorraad:</th>
+                <<th>Beschrijving:</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for recept in recepten %}
+                <tr>
+                    <td><a href="{{ path('product_show', {id: product.id}) }}">{{ product.productNaam }}</a></td>
+                    <td>{{ product.prijs }}</td>
+                    <td>{{ product.voorraad }}</td>
+                    <td>{{ product.beschrijving }}</td>
+                    <td>
+                        <a href="{{ path('product_update', {id: product.id}) }}">Bewerken</a>
+                        <a href="{{ path('product_delete', {id: product.id}) }}" onclick="return confirm('Weet je het zeker?')">Verwijder</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
