@@ -8,19 +8,21 @@
 
     <p><a href="{{ path('product_create') }}">Nieuw Product</a></p>
 
+    <button id="refresh-products">Ververs Productlijst</button>
+
     <table border="1" cellpadding="10">
         <thead>
             <tr>
                 <th>Productnaam:</th>
                 <th>Prijs:</th>
                 <th>Voorraad:</th>
-                <<th>Beschrijving:</th>
+                <th>Beschrijving:</th>
             </tr>
         </thead>
-        <tbody>
-            {% for recept in recepten %}
+        <tbody id="product-table-body">
+            {% for product in producten %}
                 <tr>
-                    <td><a href="{{ path('product_show', {id: product.id}) }}">{{ product.productNaam }}</a></td>
+                    <td>{{ product.productNaam }}</td>
                     <td>{{ product.prijs }}</td>
                     <td>{{ product.voorraad }}</td>
                     <td>{{ product.beschrijving }}</td>
@@ -33,4 +35,34 @@
         </tbody>
     </table>
 </div>
+
+<script>
+document.getElementById('refresh-products').addEventListener('click', function() {
+    fetch("{{ path('product_json') }}")
+        .then(response => response.json())
+        .then(data => {
+            const tableBody = document.getElementById('product-table-body');
+            tableBody.innerHTML = '';
+
+            data.forEach(product => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${product.productNaam}</td>
+                    <td>${product.prijs}</td>
+                    <td>${product.voorraad}</td>
+                    <td>${product.beschrijving}</td>
+                    <td>
+                        <a href="/product/${product.id}/update">Bewerken</a>
+                        <a href="/product/${product.id}/delete" onclick="return confirm('Weet je het zeker?')">Verwijderen</a>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => console.error('Fout bij ophalen producten:', error));
+});
+</script>
+
 {% endblock %}

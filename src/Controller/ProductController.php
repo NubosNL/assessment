@@ -12,13 +12,13 @@ use App\Form\ProductType;
 
 final class ProductController extends AbstractController
 {
-    #[Route('/', name: 'app_recept')]
+    #[Route('/', name: 'app_product')]
     public function index(EntityManagerInterface $em): Response
     {
         $producten = $em->getRepository(Product::class)->findAll();
 
         return $this->render('product/index.html.twig', [
-            'recepten' => $producten,
+            'producten' => $producten,
         ]);
     }
 
@@ -81,5 +81,24 @@ final class ProductController extends AbstractController
         return $this->render('product/update.html.twig', [
             'form' => $form,
         ]);
+    }
+
+    #[Route('/product/api', name:'product_json')]
+    public function productApi(EntityManagerInterface $em): Response
+    {
+        $product = $em ->getRepository(Product::class)->findAll();
+
+        $data = [];
+        foreach ($product as $p) {
+            $data[] = [
+                'id'=> $p->getId(),
+                'productNaam'=> $p->getProductNaam(),
+                'prijs'=>$p->getPrijs(),
+                'voorraad'=>$p->getVoorraad(),
+                'beschrijving'=>$p->getBeschrijving(),
+            ];
+        }
+
+        return $this->json($data);
     }
 }

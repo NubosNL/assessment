@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nieuw Product{% endblock %}
+
+{% block body %}
+<div style="margin: 2em; font-family: sans-serif;">
+    <h1>Nieuw Product</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.productNaam) }}
+        {{ form_row(form.prijs) }}
+        {{ form_row(form.voorraad) }}
+        {{ form_row(form.beschrijving) }}
+        <button type="submit">Opslaan</button>
+    {{ form_end(form) }}
+
+    <p><a href="{{ path('app_product') }}">Terug naar productenoverzicht</a></p>
+</div>
+{% endblock %}
